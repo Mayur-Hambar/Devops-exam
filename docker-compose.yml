@@ -1,0 +1,6 @@
+version: "3.8"
+services:
+  maven-app:
+    image: first-maven-app:1.0
+    deploy:
+      replicas: 1
