@@ -2,16 +2,7 @@ pipeline {
   agent any
   
   stages {
-    stage('Docker Login and Push') {
-      steps {
-                // Bind the credentials to DOCKER_USER and DOCKER_PWD environment variables
-          withCredentials([usernamePassword(credentialsId: 'docker-hub-credentials', passwordVariable: 'DOCKER_PWD', usernameVariable: 'DOCKER_USER')]) {
-            sh 'docker login -u $DOCKER_USER -p $DOCKER_PWD'
-            sh 'docker push rajh20/first-maven-app:latest'
-          }
-      }
-    }
-
+  
     stage('Checkout') { 
       steps { 
         checkout scm 
